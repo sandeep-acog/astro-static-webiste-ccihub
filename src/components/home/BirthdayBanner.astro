@@ -1,0 +1,95 @@
+---
+import { employees } from "../../data/employees";
+
+// Get today's month and day
+const today = new Date();
+const currentMonth = String(today.getMonth() + 1).padStart(2, "0");
+const currentDay = String(today.getDate()).padStart(2, "0");
+const todayString = `${currentMonth}-${currentDay}`;
+
+// Find employees with birthdays today
+const birthdayEmployees = employees.filter((emp) => {
+  if (!emp.birthday) return false;
+  const [, month, day] = emp.birthday.split("-");
+  return `${month}-${day}` === todayString;
+});
+
+const displayEmployees =
+  birthdayEmployees.length > 0 ? birthdayEmployees : [employees[0]]; // Mocking the first employee for demo purposes
+---
+
+{
+  displayEmployees.length > 0 && (
+    <section class="birthday-banner">
+      <div class="banner-content">
+        <div class="banner-icon">🎉</div>
+        <div class="banner-text">
+          <h3>Happy Birthday!</h3>
+          <p>
+            Wishing a fantastic day to
+            {displayEmployees.map((emp, index) => (
+              <span>
+                <strong>{emp.name}</strong>
+                {index < displayEmployees.length - 2
+                  ? ", "
+                  : index === displayEmployees.length - 2
+                    ? " and "
+                    : ""}
+              </span>
+            ))}
+            !
+          </p>
+          <img
+            src="https://allprodad.com/wp-content/uploads/2021/03/05-12-21-happy-people.jpg"
+            alt="Birthday"
+            class="bd-image"
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .birthday-banner {
+    margin: var(--space-6) 0;
+    padding: var(--space-5) var(--space-6);
+    background-color: rgba(239, 71, 111, 0.05); /* Very subtle pink */
+    border: 1px solid rgba(239, 71, 111, 0.2);
+    border-radius: var(--radius-lg);
+    display: flex;
+    justify-content: center;
+  }
+
+  .banner-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: 800px;
+    width: 100%;
+  }
+
+  .banner-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  .banner-text h3 {
+    color: var(--color-accent-pink);
+    margin-bottom: var(--space-1);
+    font-size: 1.4rem;
+  }
+
+  .banner-text p {
+    color: var(--color-text-body);
+    font-size: 1.1rem;
+  }
+
+  .bd-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-left: auto;
+  }
+</style>

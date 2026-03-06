@@ -1,0 +1,487 @@
+---
+import Layout from "../../layouts/BaseLayout.astro";
+import { hollidays } from "../../data/hollidays";
+
+const today = new Date();
+
+// Calculate days until a date
+function daysUntil(dateStr: string) {
+  const diff = new Date(dateStr).getTime() - today.getTime();
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+}
+
+// Format a date as a short string
+function shortDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+  });
+}
+
+// Map holidays to include calculated values
+const holidays = hollidays.holidays.map((h) => ({
+  ...h,
+  daysUntil: daysUntil(h.date),
+  shortDate: shortDate(h.date),
+  isPast: daysUntil(h.date) < 0,
+  isToday: daysUntil(h.date) === 0,
+}));
+
+// Find the next holiday
+const next = holidays.find((h) => !h.isPast);
+---
+
+<Layout title="Holidays 2026">
+  <main class="page">
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-inner">
+        <div>
+          <p class="eyebrow">India · {hollidays.year}</p>
+          <h1>Holidays</h1>
+        </div>
+        <!-- Display next holiday -->
+        {
+          next && (
+            <div class="next-chip">
+              <span class="next-label">Next up</span>
+              <span class="next-name">{next.name}</span>
+              <span class="next-days">
+                {next.isToday ? "Today" : `${next.daysUntil}d`}
+              </span>
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <!-- Quarter tabs -->
+    <div class="tabs-bar">
+      <div class="tabs">
+        {
+          ["All", "Q1", "Q2", "Q3", "Q4"].map((q) => (
+            <button class={`tab ${q === "All" ? "tab-active" : ""}`} data-q={q}>
+              {q}
+            </button>
+          ))
+        }
+      </div>
+      <!-- Hide past holidays toggle -->
+      <label class="toggle-wrap">
+        <input type="checkbox" id="hide-past" />
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span class="toggle-label">Hide past</span>
+      </label>
+    </div>
+
+    <!-- List of holidays -->
+    <ul class="holiday-list" id="holiday-list" role="list">
+      {
+        holidays.map((h) => (
+          <li
+            class={`holiday-row ${h.isPast ? "is-past" : ""} ${h.isToday ? "is-today" : ""}`}
+            data-quarter={h.quarter}
+            style={`--c: ${h.accentColor}`}
+          >
+            <div class="row-date">
+              <span class="row-day-num">{new Date(h.date).getDate()}</span>
+              <span class="row-month">
+                {new Date(h.date).toLocaleString("en", { month: "short" })}
+              </span>
+            </div>
+
+            <div class="row-dot" />
+
+            <div class="row-info">
+              <div class="row-top">
+                <span class="row-name">{h.name}</span>
+                {h.longWeekend && (
+                  <span class="pill pill-green">Long weekend</span>
+                )}
+                {h.isToday && <span class="pill pill-orange">Today</span>}
+              </div>
+              <span class="row-meta">
+                {h.day} · <span class="cap">{h.category}</span>
+              </span>
+            </div>
+
+            <div class="row-right">
+              {h.isToday ? (
+                <span class="countdown today">Today 🎉</span>
+              ) : h.isPast ? (
+                <span class="countdown past">{Math.abs(h.daysUntil)}d ago</span>
+              ) : (
+                <span class="countdown future">in {h.daysUntil}d</span>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-9) var(--space-5) var(--space-10);
+  }
+
+  /* ── Header ── */
+  .page-header {
+    margin-bottom: var(--space-7);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+
+  .eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--color-text-heading);
+    line-height: 1;
+  }
+
+  .next-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--color-bg-card);
+    border: var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1rem;
+    flex-shrink: 0;
+  }
+
+  .next-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .next-name {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+  }
+
+  .next-days {
+    background: var(--color-primary-orange);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+  }
+
+  /* ── Tabs ── */
+  .tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-pill);
+    padding: 4px;
+    border: var(--border-subtle);
+  }
+
+  .tab {
+    padding: 0.35rem 1rem;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-standard);
+  }
+
+  .tab:hover {
+    color: var(--color-text-heading);
+    background: var(--color-bg-hover);
+  }
+
+  .tab-active {
+    background: var(--color-primary-orange) !important;
+    color: #fff !important;
+  }
+
+  .toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toggle-wrap input {
+    display: none;
+  }
+
+  .toggle-track {
+    width: 36px;
+    height: 20px;
+    background: var(--color-bg-hover);
+    border-radius: var(--radius-pill);
+    border: var(--border-subtle);
+    position: relative;
+    transition: background var(--duration-fast) var(--ease-standard);
+  }
+
+  .toggle-wrap:has(input:checked) .toggle-track {
+    background: var(--color-primary-orange);
+    border-color: var(--color-primary-orange);
+  }
+
+  .toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .toggle-wrap:has(input:checked) .toggle-thumb {
+    transform: translateX(16px);
+  }
+
+  .toggle-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  /* ── List ── */
+  .holiday-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .holiday-row {
+    display: grid;
+    grid-template-columns: 52px 24px 1fr auto;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-4);
+    border-radius: var(--radius-md);
+    cursor: default;
+    transition:
+      background var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+    position: relative;
+  }
+
+  .holiday-row:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 76px;
+    right: var(--space-4);
+    height: 1px;
+    background: rgba(164, 107, 75, 0.1);
+  }
+
+  .holiday-row:hover {
+    background: var(--color-bg-card);
+    transform: translateX(2px);
+  }
+
+  .holiday-row.is-past {
+    opacity: 0.45;
+  }
+
+  .holiday-row.is-today {
+    background: color-mix(in srgb, var(--c) 8%, transparent);
+  }
+
+  /* Date column */
+  .row-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .row-day-num {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--c, var(--color-primary-orange));
+    line-height: 1;
+  }
+
+  .row-month {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+  }
+
+  /* Dot connector */
+  .row-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c, var(--color-primary-orange));
+    opacity: 0.55;
+    flex-shrink: 0;
+    justify-self: center;
+  }
+
+  /* Info */
+  .row-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .row-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .row-name {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+  }
+
+  .row-meta {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+
+  .cap {
+    text-transform: capitalize;
+  }
+
+  /* Pills */
+  .pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.03em;
+  }
+
+  .pill-green {
+    background: rgba(6, 214, 160, 0.15);
+    color: #0a6b51;
+  }
+
+  .pill-orange {
+    background: var(--color-primary-orange);
+    color: #fff;
+  }
+
+  /* Countdown */
+  .countdown {
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    white-space: nowrap;
+  }
+
+  .countdown.future {
+    color: var(--c, var(--color-primary-orange));
+  }
+  .countdown.past {
+    color: var(--color-text-muted);
+  }
+  .countdown.today {
+    color: var(--color-primary-orange);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 540px) {
+    .holiday-row {
+      grid-template-columns: 44px 16px 1fr auto;
+      gap: var(--space-3);
+      padding: var(--space-3);
+    }
+
+    .row-day-num {
+      font-size: 1.1rem;
+    }
+
+    .header-inner {
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+  }
+</style>
+
+<script>
+  // Quarter tabs
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".tab");
+  const rows = document.querySelectorAll<HTMLElement>(".holiday-row");
+  const hidePastCheckbox = document.getElementById(
+    "hide-past",
+  ) as HTMLInputElement;
+
+  let activeQ = "All";
+  let hidePast = false;
+
+  function applyFilters() {
+    rows.forEach((row) => {
+      const q = row.dataset.quarter;
+      const past = row.classList.contains("is-past");
+      const matchQ = activeQ === "All" || q === activeQ;
+      const matchPast = !hidePast || !past;
+      row.style.display = matchQ && matchPast ? "" : "none";
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("tab-active"));
+      tab.classList.add("tab-active");
+      activeQ = tab.dataset.q!;
+      applyFilters();
+    });
+  });
+
+  hidePastCheckbox.addEventListener("change", () => {
+    hidePast = hidePastCheckbox.checked;
+    applyFilters();
+  });
+</script>

@@ -1,0 +1,108 @@
+---
+import { employees } from "../../data/employees";
+import Card from "../ui/Card.astro";
+
+// Calculate 30 days ago
+const thirtyDaysAgo = new Date();
+thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+// Filter new joiners
+const newJoiners = employees.filter((emp) => {
+  if (!emp.joinedDate) return false;
+  const joinedDate = new Date(emp.joinedDate);
+  return joinedDate >= thirtyDaysAgo;
+});
+
+// Mocking new joiners if none exist for the demo
+const displayJoiners =
+  newJoiners.length > 0 ? newJoiners : employees.slice(0, 3);
+---
+
+<section class="new-joiners">
+  <div class="section-header">
+    <h2>Welcome to the Team</h2>
+    <p>Say hello to our newest members!</p>
+  </div>
+
+  <div class="joiners-grid">
+    {
+      displayJoiners.map((emp) => (
+        <Card class="joiner-card" padding="sm">
+          <div class="joiner-info">
+            <img src={emp.profilePhoto} alt={emp.name} class="joiner-photo" />
+            <div class="joiner-details">
+              <h4>{emp.name}</h4>
+              <p class="designation">{emp.designation}</p>
+              <p class="department">{emp.department}</p>
+            </div>
+          </div>
+        </Card>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .new-joiners {
+    padding: var(--space-8) 0;
+    border-top: var(--border-subtle);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .section-header p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+  }
+
+  .joiners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-5);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .joiner-card {
+    background-color: transparent;
+    border: var(--border-subtle);
+  }
+
+  .joiner-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .joiner-photo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-bg-page);
+    box-shadow: 0 0 0 2px var(--color-primary-peach);
+  }
+
+  .joiner-details h4 {
+    font-size: 1.1rem;
+    margin-bottom: 2px;
+  }
+
+  .designation {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-body);
+  }
+
+  .department {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+</style>

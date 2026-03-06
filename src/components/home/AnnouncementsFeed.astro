@@ -1,0 +1,122 @@
+---
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+
+// Mock announcements data
+const announcements = [
+  {
+    id: '1',
+    title: 'Q3 Townhall Meeting Scheduled',
+    category: 'CompanyUpdate',
+    author: 'HR Team',
+    publishDate: '2026-02-20',
+    excerpt: 'Join us for the Q3 Townhall where we will discuss our recent achievements and upcoming goals.',
+  },
+  {
+    id: '2',
+    title: 'New Health Benefits Package',
+    category: 'HR',
+    author: 'Benefits Team',
+    publishDate: '2026-02-18',
+    excerpt: 'We are excited to announce an upgraded health benefits package starting next month.',
+  },
+  {
+    id: '3',
+    title: 'Project Phoenix Launch Success',
+    category: 'Achievement',
+    author: 'Engineering',
+    publishDate: '2026-02-15',
+    excerpt: 'Congratulations to the team for the successful launch of Project Phoenix ahead of schedule!',
+  }
+];
+---
+
+<section class="announcements-feed">
+  <div class="section-header">
+    <h2>Latest Announcements</h2>
+    <a href="/announcements" class="view-all">View All &rarr;</a>
+  </div>
+
+  <div class="announcements-list">
+    {announcements.map(announcement => (
+      <Card class="announcement-card" padding="md">
+        <div class="announcement-meta">
+          <Badge section="announcements" label={announcement.category} size="sm" />
+          <span class="date">{new Date(announcement.publishDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+        </div>
+        <h3 class="title">{announcement.title}</h3>
+        <p class="excerpt">{announcement.excerpt}</p>
+        <div class="author">By {announcement.author}</div>
+      </Card>
+    ))}
+  </div>
+</section>
+
+<style>
+  .announcements-feed {
+    padding: var(--space-8) 0;
+    border-top: var(--border-subtle);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-6);
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .view-all {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .announcements-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .announcement-card {
+    background-color: transparent;
+    border: var(--border-subtle);
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .announcement-card:hover {
+    border-color: var(--color-primary-peach);
+  }
+
+  .announcement-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .date {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .title {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .excerpt {
+    color: var(--color-text-body);
+    margin-bottom: var(--space-4);
+    line-height: 1.6;
+  }
+
+  .author {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+</style>

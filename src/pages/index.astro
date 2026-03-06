@@ -1,0 +1,145 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import DailyQuote from "../components/home/DailyQuote.astro";
+import DailyJoke from "../components/home/DailyJoke.astro";
+import BirthdayBanner from "../components/home/BirthdayBanner.astro";
+import NewJoiners from "../components/home/NewJoiners.astro";
+import AnnouncementsFeed from "../components/home/AnnouncementsFeed.astro";
+import UpcomingEvents from "../components/home/UpcomingEvents.astro";
+import EmployeeSpotlight from "../components/home/EmployeeSpotlight.astro";
+import PollOfDay from "../components/home/PollOfDay.astro";
+
+export const prerender = false; // SSR
+---
+
+<Layout title="Home | DROP.inc.">
+  <!-- Hero Section -->
+  <section class="hero-viewport">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome to the Culture and Information Hub</h1>
+      <p class="hero-subtitle">
+        Connect, celebrate, and stay informed with everything happening around
+        DROP.inc.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main content  -->
+  <main class="home-page">
+    <!-- Daily Inspiration Section -->
+    <section class="inspiration-section">
+      <DailyQuote />
+      <DailyJoke />
+    </section>
+
+    <!-- Celebrations Section -->
+    <section class="celebrations-section">
+      <BirthdayBanner />
+      <NewJoiners />
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section">
+      <AnnouncementsFeed />
+      <UpcomingEvents />
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section">
+      <EmployeeSpotlight />
+      <PollOfDay />
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .hero-viewport {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    margin-top: -72px; /* Pull hero up under navbar (assuming ~72px height) */
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      rgba(45, 27, 14, 0.7) 0%,
+      rgba(45, 27, 14, 0.4) 100%
+    );
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #ffffff;
+    padding: var(--space-4);
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero-title {
+    color: #ffffff;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .hero-subtitle {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .home-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding: var(--space-8) var(--space-4);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .inspiration-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .celebrations-section,
+  .news-section,
+  .community-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .home-page {
+      gap: var(--space-8);
+      padding: var(--space-6) var(--space-4);
+    }
+  }
+</style>

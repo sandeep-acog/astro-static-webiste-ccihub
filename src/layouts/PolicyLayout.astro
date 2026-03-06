@@ -1,0 +1,42 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import ImageBanner from "../components/ImageBanner.astro";
+import "../styles/policy.css";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  imagePath: ImageMetadata | string;
+  altText?: string;
+  overlayOpacity?: number;
+}
+
+const {
+  title,
+  subtitle,
+  imagePath,
+  altText,
+  overlayOpacity = 0.5,
+} = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <ImageBanner
+    imagePath={imagePath}
+    title={title}
+    subtitle={subtitle}
+    altText={altText}
+    overlayOpacity={overlayOpacity}
+  />
+
+  <div class="policy-wrapper">
+    <article class="policy-content">
+      <slot />
+    </article>
+
+    <div class="footer-note">
+      This document is a living guide. Last updated: February 2026.
+    </div>
+  </div>
+</BaseLayout>

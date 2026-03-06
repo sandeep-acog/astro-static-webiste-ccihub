@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DashboardApp from "../../components/dashboard/DashboardApp";
+---
+
+<BaseLayout title="Dashboard | Announcements">
+  <DashboardApp client:load section="announcements" />
+</BaseLayout>

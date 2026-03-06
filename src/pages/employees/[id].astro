@@ -1,0 +1,402 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { employees } from "../../data/employees";
+import { Icon } from "astro-icon/components";
+import { formatDate } from "../../utils/utils";
+
+// Generate static paths for each employee profile
+export function getStaticPaths() {
+  return employees.map((employee) => ({
+    params: { id: employee.id },
+    props: { employee },
+  }));
+}
+
+const { employee } = Astro.props;
+const title = `${employee.name} | Employees Directory`;
+---
+
+<BaseLayout title={title}>
+  <div class="profile-page">
+
+    <!-- breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="/employees">
+        <Icon name="heroicons:arrow-left-20-solid" class="breadcrumb-icon" />
+        Back to Directory
+      </a>
+    </nav>
+
+    <main class="profile-container">
+
+      <!-- Side Profile Card -->
+      <aside class="profile-sidebar">
+        <div class="profile-card">
+          <img src={employee.profilePhoto} alt={`${employee.name}'s avatar`} class="avatar-large" />
+          <!-- <div
+            class="avatar-large"
+            style={`background-color: var(--color-primary-peach)`}
+          >
+            {employee.name.charAt(0)}
+          </div> -->
+          <h1 class="profile-name">{employee.name}</h1>
+          <p class="profile-designation">{employee.designation}</p>
+          <div
+            class="profile-badge"
+            data-mode={employee.workMode.toLowerCase()}
+          >
+            {employee.workMode}
+          </div>
+
+          <!-- email and contact -->
+          <div class="profile-contact">
+            <a href={`mailto:${employee.email}`} class="contact-item">
+              <Icon name="heroicons:envelope" class="contact-icon" />
+              {employee.email}
+            </a>
+            {
+              !employee.hideNumber && (
+                <div class="contact-item">
+                  <Icon name="heroicons:phone" class="contact-icon" />
+                  {employee.contact}
+                </div>
+              )
+            }
+          </div>
+        </div>
+
+        <!-- Department  -->
+        <div class="profile-stats">
+          <div class="stat-item">
+            <span class="stat-label">Department</span>
+            <span class="stat-value">{employee.department}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Joined</span>
+            <span class="stat-value">{formatDate(employee.joinedDate)}</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Profile Info -->
+      <section class="profile-main">
+        <div class="info-group">
+          <h2 class="section-title">About</h2>
+          <p class="profile-bio">{employee.bio}</p>
+        </div>
+
+        <div class="info-group">
+          <h2 class="section-title">Skills & Expertise</h2>
+          <div class="skills-grid">
+            {
+              employee.skills.map((skill) => (
+                <span class="skill-pill">{skill}</span>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Hobbies and Languages -->
+        <div class="info-group-row">
+          <div class="info-group">
+            <h2 class="section-title">Hobbies</h2>
+            <ul class="hobby-list">
+              {employee.hobbies.map((hobby) => <li>{hobby}</li>)}
+            </ul>
+          </div>
+          <div class="info-group">
+            <h2 class="section-title">Languages</h2>
+            <div class="language-tags">
+              {
+                employee.languagesSpoken.map((lang) => (
+                  <span class="lang-tag">{lang}</span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Fun Fact -->
+        <div class="fun-fact-box">
+          <div class="fun-fact-icon">💡</div>
+          <div class="fun-fact-content">
+            <strong>Fun Fact:</strong>
+            <p>{employee.funFact}</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</BaseLayout>
+
+<!-- Page styling -->
+<style>
+  .profile-page {
+    max-width: 1200px;
+    margin: var(--space-6) auto;
+    padding: var(--space-12) var(--space-4) var(--space-16);
+  }
+
+  .breadcrumb {
+    margin-bottom: var(--space-8);
+  }
+
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary-orange);
+  }
+
+  .breadcrumb-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .profile-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .profile-container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Sidebar */
+  .profile-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .profile-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--space-8) var(--space-6);
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto var(--space-5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 600;
+    color: white;
+    object-fit: cover;
+  }
+
+  .profile-name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--color-text-heading);
+  }
+
+  .profile-designation {
+    font-size: 1.05rem;
+    color: var(--color-primary-orange);
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+  }
+
+  .profile-badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--color-bg-page);
+    margin-bottom: var(--space-6);
+  }
+
+  .profile-badge[data-mode="remote"] {
+    color: var(--color-accent-mint);
+  }
+  .profile-badge[data-mode="hybrid"] {
+    color: var(--color-primary-orange);
+  }
+  .profile-badge[data-mode="on-site"] {
+    color: var(--color-accent-sky);
+  }
+
+  .profile-contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+    text-align: left;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-body);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .contact-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-text-muted);
+  }
+
+  .profile-stats {
+    background: var(--color-bg-hover);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .stat-value {
+    font-weight: 600;
+    color: var(--color-text-heading);
+  }
+
+  /* Main Info */
+  .profile-main {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-orange);
+    margin-bottom: var(--space-4);
+  }
+
+  .profile-bio {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-text-body);
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-pill {
+    padding: 0.5rem 1rem;
+    background: var(--color-bg-page);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-heading);
+  }
+
+  .info-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (max-width: 600px) {
+    .info-group-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hobby-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hobby-list li::before {
+    content: "•";
+    color: var(--color-primary-orange);
+    margin-right: 10px;
+    font-weight: 800;
+  }
+
+  .language-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lang-tag {
+    background: var(--color-bg-hover);
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-heading);
+  }
+
+  .fun-fact-box {
+    background: var(--color-bg-page);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .fun-fact-icon {
+    font-size: 1.5rem;
+  }
+
+  .fun-fact-content strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--color-text-heading);
+  }
+
+  .fun-fact-content p {
+    margin: 0;
+    font-style: italic;
+    color: var(--color-text-body);
+  }
+</style>

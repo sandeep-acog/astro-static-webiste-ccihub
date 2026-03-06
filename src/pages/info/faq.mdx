@@ -1,0 +1,26 @@
+
+import Layout from "../../layouts/BaseLayout.astro";
+import "../../styles/faq.css";
+import FaqContent from "../../content/info/faq.md";
+
+<Layout title="FAQ">
+
+<div class="faq-page">
+
+<header class="faq-header">
+  <p class="eyebrow">Employee · 2026</p>
+  <h1>FAQ</h1>
+  <p class="lead">Common questions about working here, answered.</p>
+</header>
+
+<div class="faq-body">
+    <FaqContent />
+</div>
+
+<footer class="faq-footer">
+  <p>Still have questions? Email us at <strong>drop@company.com</strong></p>
+</footer>
+
+</div>
+
+</Layout>

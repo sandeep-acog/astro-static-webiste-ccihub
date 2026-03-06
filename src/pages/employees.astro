@@ -1,0 +1,329 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { employees } from "../data/employees";
+import EmployeeForm from "../components/employeeForm/EmployeeForm";
+
+const title = "Meet the Team ";
+const subtitle =
+  "Connect with the amazing people building the future at DROP.inc.";
+---
+
+<BaseLayout title={title}>
+  <div class="directory-page">
+    <!-- Header Section -->
+    <header class="directory-header">
+      <div class="header-content">
+        <h1 class="page-title">{title}</h1>
+        <p class="page-description">{subtitle}</p>
+        <p class="member-count">{employees.length} team members</p>
+      </div>
+      <div class="header-actions">
+        <EmployeeForm client:load />
+      </div>
+    </header>
+
+    <!-- Directory Listing -->
+    <main class="employee-grid" aria-label="Employee directory">
+      {
+        employees.map((employee) => (
+          <a href={`/employees/${employee.id}`} class="employee-card">
+            <div class="card-avatar" aria-hidden="true">
+              {employee.profilePhoto ? (
+                <img
+                  src={employee.profilePhoto}
+                  alt={employee.name}
+                  loading="lazy"
+                  class="avatar-image"
+                />
+              ) : (
+                <div class="avatar-fallback">{employee.name.charAt(0)}</div>
+              )}
+            </div>
+
+            <div class="card-info">
+              <h3 class="employee-name">{employee.name}</h3>
+              <p class="employee-designation">{employee.designation}</p>
+              <div class="card-meta">
+                <span class="employee-dept">{employee.department}</span>
+                <span
+                  class="employee-mode"
+                  data-mode={employee.workMode.toLowerCase()}
+                >
+                  {employee.workMode}
+                </span>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <span class="view-profile-btn">View Profile</span>
+            </div>
+          </a>
+        ))
+      }
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .directory-page {
+    max-width: 1200px;
+    margin: var(--space-6) auto;
+    padding: var(--space-12) var(--space-6) var(--space-14);
+  }
+
+  @media (max-width: 768px) {
+    .directory-page {
+      padding: var(--space-8) var(--space-4) var(--space-10);
+      margin: var(--space-4) auto;
+    }
+  }
+
+  /* Header */
+  .directory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-6);
+    margin-bottom: var(--space-10);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .header-content {
+    max-width: 640px;
+  }
+
+  @media (max-width: 768px) {
+    .directory-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin: 0;
+    margin-bottom: var(--space-2);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .page-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    max-width: 560px;
+    margin-bottom: var(--space-3);
+  }
+
+  .member-count {
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  /* Employee Grid */
+  .employee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 768px) {
+    .employee-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+  }
+
+  /* Employee Card */
+  .employee-card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: var(--space-6);
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-4);
+    min-height: 280px;
+  }
+
+  .employee-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-soft);
+    background: white;
+  }
+
+  @media (max-width: 768px) {
+    .employee-card {
+      padding: var(--space-4);
+      min-height: auto;
+      gap: var(--space-3);
+    }
+  }
+
+  .card-avatar {
+    flex-shrink: 0;
+    margin: 0 auto;
+  }
+
+  .avatar-image,
+  .avatar-fallback {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 768px) {
+    .avatar-image,
+    .avatar-fallback {
+      width: 64px;
+      height: 64px;
+    }
+  }
+
+  .avatar-image {
+    object-fit: cover;
+    border: 3px solid var(--color-bg-page);
+  }
+
+  .avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 600;
+    color: white;
+    background-color: var(--color-primary-peach);
+  }
+
+  @media (max-width: 768px) {
+    .avatar-fallback {
+      font-size: 1.5rem;
+    }
+  }
+
+  .card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .employee-name {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+  }
+
+  .employee-designation {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-body);
+    line-height: 1.3;
+  }
+
+  @media (max-width: 768px) {
+    .employee-name {
+      font-size: 1rem;
+    }
+    .employee-designation {
+      font-size: 0.8rem;
+    }
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .card-meta {
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: var(--space-2);
+    }
+  }
+
+  .employee-dept {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.2;
+    background: var(--color-bg-hover);
+    border-radius: var(--radius-pill);
+    padding: 0.25rem 0.6rem;
+  }
+
+  .employee-mode {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-pill);
+    line-height: 1.2;
+    background: var(--color-bg-page);
+    color: var(--color-text-muted);
+  }
+
+  .employee-mode[data-mode="remote"] {
+    color: var(--color-accent-mint);
+  }
+
+  .employee-mode[data-mode="hybrid"] {
+    color: var(--color-primary-orange);
+  }
+
+  .employee-mode[data-mode="on-site"] {
+    color: var(--color-accent-sky);
+  }
+
+  .card-action {
+    margin-top: auto;
+    width: 100%;
+    padding-top: var(--space-2);
+  }
+
+  .view-profile-btn {
+    display: block;
+    width: 100%;
+    padding: 0.6rem;
+    background: var(--color-bg-hover);
+    color: var(--color-primary-orange);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: var(--radius-md);
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  @media (max-width: 768px) {
+    .view-profile-btn {
+      font-size: 0.8rem;
+      padding: 0.5rem;
+    }
+  }
+
+  .employee-card:hover .view-profile-btn {
+    background: var(--color-primary-orange);
+    color: white;
+  }
+</style>

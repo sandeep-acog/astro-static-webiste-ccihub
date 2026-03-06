@@ -1,0 +1,155 @@
+---
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+
+// Mock events data
+const events = [
+  {
+    id: '1',
+    title: 'Annual Hackathon 2026',
+    type: 'Hackathon',
+    date: '2026-03-15T09:00:00Z',
+    location: 'Main Office & Virtual',
+    isVirtual: true,
+  },
+  {
+    id: '2',
+    title: 'Spring Festival Celebration',
+    type: 'Festival',
+    date: '2026-03-20T16:00:00Z',
+    location: 'Cafeteria',
+    isVirtual: false,
+  },
+  {
+    id: '3',
+    title: 'Leadership Q&A Session',
+    type: 'TownHall',
+    date: '2026-04-05T14:00:00Z',
+    location: 'Virtual',
+    isVirtual: true,
+  }
+];
+---
+
+<section class="upcoming-events">
+  <div class="section-header">
+    <h2>Upcoming Events</h2>
+    <a href="/events" class="view-all">View Calendar &rarr;</a>
+  </div>
+
+  <div class="events-grid">
+    {events.map(event => {
+      const eventDate = new Date(event.date);
+      const month = eventDate.toLocaleDateString('en-US', { month: 'short' });
+      const day = eventDate.toLocaleDateString('en-US', { day: 'numeric' });
+      const time = eventDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+      return (
+        <Card class="event-card" padding="md">
+          <div class="event-date-box">
+            <span class="month">{month}</span>
+            <span class="day">{day}</span>
+          </div>
+          <div class="event-details">
+            <Badge section="events" label={event.type} size="sm" />
+            <h3 class="title">{event.title}</h3>
+            <div class="meta">
+              <span class="time">🕒 {time}</span>
+              <span class="location">📍 {event.location}</span>
+            </div>
+          </div>
+        </Card>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .upcoming-events {
+    padding: var(--space-8) 0;
+    border-top: var(--border-subtle);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-6);
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .view-all {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-5);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .event-card {
+    display: flex;
+    gap: var(--space-4);
+    background-color: transparent;
+    border: var(--border-subtle);
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .event-card:hover {
+    border-color: var(--color-accent-mint);
+  }
+
+  .event-date-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(6, 214, 160, 0.1);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .month {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-accent-mint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .day {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    line-height: 1;
+  }
+
+  .event-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .title {
+    font-size: 1.1rem;
+    margin-top: var(--space-1);
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+</style>

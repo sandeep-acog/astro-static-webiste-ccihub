@@ -1,0 +1,195 @@
+---
+import Card from '../ui/Card.astro';
+
+// Mock poll data
+const poll = {
+  id: 'poll_123',
+  question: 'What should be the theme for our next team outing?',
+  options: [
+    { id: 'opt_1', text: 'Beach Retreat', votes: 45 },
+    { id: 'opt_2', text: 'Mountain Hiking', votes: 30 },
+    { id: 'opt_3', text: 'City Food Tour', votes: 60 },
+    { id: 'opt_4', text: 'Amusement Park', votes: 15 },
+  ],
+  totalVotes: 150
+};
+
+// For static UI, we'll just show the voting form.
+// In a real app, we'd check Astro.cookies.has(`voted_poll_${poll.id}`)
+const hasVoted = false;
+---
+
+<section class="poll-of-day">
+  <div class="section-header">
+    <h2>Poll of the Day</h2>
+    <p>Your opinion matters!</p>
+  </div>
+
+  <Card class="poll-card" padding="lg">
+    <div class="poll-content">
+      <h3 class="poll-question">{poll.question}</h3>
+      
+      {!hasVoted ? (
+        <form class="poll-form" action="/api/poll/vote" method="POST">
+          <input type="hidden" name="pollId" value={poll.id} />
+          <div class="poll-options">
+            {poll.options.map(option => (
+              <label class="poll-option-label">
+                <input type="radio" name="optionId" value={option.id} required />
+                <span class="option-text">{option.text}</span>
+              </label>
+            ))}
+          </div>
+          <button type="submit" class="btn btn-primary vote-btn">Submit Vote</button>
+        </form>
+      ) : (
+        <div class="poll-results">
+          {poll.options.map(option => {
+            const percentage = Math.round((option.votes / poll.totalVotes) * 100);
+            return (
+              <div class="result-item">
+                <div class="result-header">
+                  <span class="result-text">{option.text}</span>
+                  <span class="result-percent">{percentage}%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style={`width: ${percentage}%`}></div>
+                </div>
+              </div>
+            );
+          })}
+          <p class="total-votes">{poll.totalVotes} total votes</p>
+        </div>
+      )}
+    </div>
+  </Card>
+</section>
+
+<style>
+  .poll-of-day {
+    padding: var(--space-8) 0;
+    border-top: var(--border-subtle);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .section-header p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+  }
+
+  .poll-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: transparent;
+    border: var(--border-subtle);
+  }
+
+  .poll-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .poll-question {
+    font-size: 1.4rem;
+    text-align: center;
+    color: var(--color-text-heading);
+  }
+
+  .poll-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .poll-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .poll-option-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-subtle);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard),
+                border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .poll-option-label:hover {
+    background-color: var(--color-bg-hover);
+    border-color: var(--color-primary-peach);
+  }
+
+  .poll-option-label input[type="radio"] {
+    accent-color: var(--color-primary-orange);
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .option-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-text-body);
+  }
+
+  .vote-btn {
+    align-self: center;
+    width: 100%;
+    max-width: 200px;
+  }
+
+  /* Results Styles (for when hasVoted is true) */
+  .poll-results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .result-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .result-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-body);
+  }
+
+  .progress-bar {
+    height: 8px;
+    background-color: var(--color-bg-hover);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background-color: var(--color-primary-orange);
+    border-radius: var(--radius-pill);
+    transition: width 1s ease-out;
+  }
+
+  .total-votes {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-top: var(--space-2);
+  }
+</style>

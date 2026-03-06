@@ -1,0 +1,131 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Card from "../components/ui/Card.astro";
+import Badge from "../components/ui/Badge.astro";
+import { dashboardAnnouncementsMock } from "../data/dashboardMock";
+
+const announcements = [...dashboardAnnouncementsMock].sort(
+  (left, right) =>
+    new Date(right.date).getTime() - new Date(left.date).getTime(),
+);
+
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+---
+
+<BaseLayout title="Announcements | DROP.inc.">
+  <main class="announcements-page">
+    <header class="announcements-header">
+      <p class="eyebrow">Company Updates</p>
+      <h1>Announcements</h1>
+      <p class="subtitle">
+        Stay up to date with the latest internal updates, policy changes, and
+        team-wide notices.
+      </p>
+      <p class="count">{announcements.length} announcements</p>
+    </header>
+
+    <section class="announcements-list" aria-label="Announcements list">
+      {
+        announcements.map((announcement) => (
+          <Card class="announcement-card" padding="md">
+            <div class="announcement-meta">
+              <Badge section="announcements" label="Announcement" size="sm" />
+              <time datetime={announcement.date} class="announcement-date">
+                {formatDate(announcement.date)}
+              </time>
+            </div>
+
+            <h2 class="announcement-title">{announcement.title}</h2>
+            <p class="announcement-message">{announcement.message}</p>
+          </Card>
+        ))
+      }
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .announcements-page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: var(--space-9) var(--space-5) var(--space-10);
+  }
+
+  .announcements-header {
+    margin-bottom: var(--space-7);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    line-height: 1.05;
+  }
+
+  .subtitle {
+    max-width: 640px;
+    color: var(--color-text-body);
+  }
+
+  .count {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  .announcements-list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .announcement-card {
+    background-color: var(--color-bg-modal);
+  }
+
+  .announcement-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .announcement-date {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .announcement-title {
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    margin-bottom: var(--space-2);
+  }
+
+  .announcement-message {
+    color: var(--color-text-body);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 768px) {
+    .announcements-page {
+      padding: var(--space-7) var(--space-4) var(--space-8);
+    }
+
+    .announcement-meta {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

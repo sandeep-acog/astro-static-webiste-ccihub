@@ -1,0 +1,201 @@
+---
+import { employees } from "../../data/employees";
+import Card from "../ui/Card.astro";
+
+// Mocking spotlight employee
+const spotlightEmployee = employees[1]; // Meera Iyer
+---
+
+<section class="employee-spotlight">
+  <div class="section-header">
+    <h2>Employee Spotlight</h2>
+    <p>Get to know the amazing people behind our success.</p>
+  </div>
+
+  <Card class="spotlight-card" padding="lg">
+    <div class="spotlight-content">
+      <div class="photo-container">
+        <img
+          src={spotlightEmployee.profilePhoto}
+          alt={spotlightEmployee.name}
+          class="spotlight-photo"
+        />
+        <div class="spotlight-badge">⭐ Spotlight</div>
+      </div>
+
+      <div class="spotlight-details">
+        <h3>{spotlightEmployee.name}</h3>
+        <p class="designation">
+          {spotlightEmployee.designation} &bull; {spotlightEmployee.department}
+        </p>
+
+        <div class="bio-quote">
+          <p>"{spotlightEmployee.bio}"</p>
+        </div>
+
+        <div class="fun-fact">
+          <strong>Fun Fact:</strong>
+          {spotlightEmployee.funFact}
+        </div>
+
+        <div class="tags">
+          {
+            spotlightEmployee.skills
+              .slice(0, 3)
+              .map((skill) => <span class="tag">{skill}</span>)
+          }
+        </div>
+
+        <a href={`/employees/emp_002`} class="btn btn-secondary view-profile"
+          >View Profile</a
+        >
+      </div>
+    </div>
+  </Card>
+</section>
+
+<style>
+  .employee-spotlight {
+    padding: var(--space-8) 0;
+    border-top: var(--border-subtle);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .section-header p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+  }
+
+  .spotlight-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: var(--color-bg-card);
+    border: var(--border-subtle);
+  }
+
+  .spotlight-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .spotlight-content {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-8);
+    }
+  }
+
+  .photo-container {
+    position: relative;
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+
+  .spotlight-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--color-bg-page);
+    box-shadow: 0 0 0 4px var(--color-primary-honey);
+  }
+
+  .spotlight-badge {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-primary-honey);
+    color: var(--color-text-heading);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .spotlight-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .spotlight-details {
+      text-align: left;
+    }
+  }
+
+  .spotlight-details h3 {
+    font-size: 1.8rem;
+    margin-bottom: var(--space-1);
+  }
+
+  .designation {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .bio-quote {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--color-text-body);
+    border-left: 3px solid var(--color-primary-peach);
+    padding-left: var(--space-4);
+    margin: var(--space-2) 0;
+  }
+
+  .fun-fact {
+    font-size: 0.95rem;
+    color: var(--color-text-body);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+  }
+
+  @media (min-width: 768px) {
+    .tags {
+      justify-content: flex-start;
+    }
+  }
+
+  .tag {
+    background-color: rgba(255, 209, 102, 0.2);
+    color: #8a5200;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .view-profile {
+    align-self: center;
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .view-profile {
+      align-self: flex-start;
+    }
+  }
+</style>

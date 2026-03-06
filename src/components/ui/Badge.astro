@@ -1,0 +1,47 @@
+---
+interface Props {
+  section: 'announcements' | 'events' | 'recognition' | 'policies' | 'birthdays' | 'directory';
+  label: string;
+  size?: 'sm' | 'md';
+}
+
+const { section, label, size = 'md' } = Astro.props;
+
+const sectionColors = {
+  announcements: 'var(--badge-announcements)',
+  events: 'var(--badge-events)',
+  recognition: 'var(--badge-recognition)',
+  policies: 'var(--badge-policies)',
+  birthdays: 'var(--badge-birthdays)',
+  directory: 'var(--badge-directory)',
+};
+
+const backgroundColor = sectionColors[section] || 'var(--color-bg-hover)';
+---
+
+<span class={`badge badge-${size}`} style={`background-color: ${backgroundColor};`}>
+  {label}
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  
+  .badge-sm {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .badge-md {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+  }
+</style>

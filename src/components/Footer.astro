@@ -1,0 +1,320 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = [
+  {
+    heading: "Policies",
+    links: [
+      { label: "Code of Conduct", href: "/policies/code-of-conduct" },
+      { label: "Guidelines", href: "/policies/guidelines" },
+      { label: "Work Etiquette", href: "/policies/work-etiquette" },
+      { label: "POSH", href: "/policies/posh" },
+    ],
+  },
+  {
+    heading: "Info",
+    links: [
+      { label: "Holidays", href: "/info/holidays" },
+      { label: "Benefits", href: "/info/benefits" },
+      { label: "FAQ", href: "/info/faq" },
+    ],
+  },
+  {
+    heading: "Resources",
+    links: [
+      { label: "Handbook", href: "/resources/handbook" },
+      { label: "Important Contacts", href: "/resources/contacts" },
+      { label: "IT Support", href: "/resources/it-support" },
+    ],
+  },
+];
+
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "Employees", href: "/employees" },
+  { label: "Announcements", href: "/announcements" },
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Top Section -->
+    <div class="footer-top">
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <span class="logo-text">DROP.inc</span>
+        </a>
+        <p class="footer-tagline">
+          Your central hub for company culture, policies, and everything you
+          need to thrive at work.
+        </p>
+        <div class="footer-quick-links">
+          {
+            quickLinks.map((link) => (
+              <a href={link.href} class="footer-quick-link">
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Link Columns -->
+      {
+        footerLinks.map((group) => (
+          <div class="footer-col">
+            <h3 class="footer-col-heading">{group.heading}</h3>
+            <ul class="footer-link-list">
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href} class="footer-link">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-divider"></div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; {currentYear} DROP.inc &mdash; All rights reserved.
+      </p>
+      <p class="footer-made-with">
+        Made by <a href="https://www.linkedin.com/in/sandeepsinghnayal/"
+          >Sandeep</a
+        > with&nbsp;&#10084;&#65039;&nbsp;for our team
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-text-heading);
+    color: rgba(255, 248, 243, 0.75);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-6);
+    margin-top: auto;
+  }
+
+  .footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+  }
+
+  /* ── Top grid ── */
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  /* ── Brand ── */
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .footer-logo {
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff8f3;
+    letter-spacing: -0.03em;
+    position: relative;
+  }
+
+  .logo-text::after {
+    content: ".";
+    color: var(--color-primary-orange);
+  }
+
+  .footer-tagline {
+    font-family: var(--font-paragraph);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(255, 248, 243, 0.6);
+    max-width: 280px;
+  }
+
+  .footer-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+  }
+
+  .footer-quick-link {
+    font-family: var(--font-paragraph);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255, 248, 243, 0.65);
+    text-decoration: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 248, 243, 0.15);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .footer-quick-link:hover {
+    color: #fff8f3;
+    border-color: var(--color-primary-orange);
+    background-color: rgba(255, 107, 53, 0.12);
+  }
+
+  /* ── Link columns ── */
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .footer-col-heading {
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-orange);
+    margin-bottom: var(--space-1);
+  }
+
+  .footer-link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .footer-link {
+    font-family: var(--font-paragraph);
+    font-size: 0.9rem;
+    color: rgba(255, 248, 243, 0.65);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    position: relative;
+    padding-left: 0;
+  }
+
+  .footer-link::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-primary-orange);
+    vertical-align: middle;
+    margin-right: 0;
+    transition:
+      width 0.2s ease,
+      margin-right 0.2s ease;
+    opacity: 0.8;
+  }
+
+  .footer-link:hover {
+    color: #fff8f3;
+  }
+
+  .footer-link:hover::before {
+    width: 10px;
+    margin-right: 6px;
+  }
+
+  /* ── Divider ── */
+  .footer-divider {
+    margin: var(--space-8) 0 var(--space-5);
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 248, 243, 0.12) 20%,
+      rgba(255, 248, 243, 0.12) 80%,
+      transparent
+    );
+  }
+
+  /* ── Bottom bar ── */
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .footer-copy,
+  .footer-made-with {
+    font-family: var(--font-paragraph);
+    font-size: 0.82rem;
+    color: rgba(255, 248, 243, 0.4);
+    line-height: 1;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .footer-top {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: var(--space-5);
+    }
+
+    .footer-tagline {
+      max-width: 360px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .site-footer {
+      padding-top: var(--space-8);
+    }
+
+    .footer-container {
+      padding: 0 var(--space-4);
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .footer-tagline {
+      max-width: 100%;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+  }
+</style>
